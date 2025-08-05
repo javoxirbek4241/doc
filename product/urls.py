@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import TrainingCenterListCreateView, TrainingCenterRetrieveUpdateDeleteView
+from .views import *
 from rest_framework import permissions
 from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
@@ -19,8 +19,15 @@ schema_view = get_schema_view(
 
 
 urlpatterns = [
-    path('', TrainingCenterListCreateView.as_view(), name='list-create'),
-    path('centers/<int:pk>/', TrainingCenterRetrieveUpdateDeleteView.as_view(), name='detail'),
+    # APIview
+    path('', TrainingCenterApiView.as_view()),
+    path('rud/<int:pk>', TrainingCentersApiView.as_view()),
+
+    # path('', TrainingCenterListCreateView.as_view(), name='list-create'),
+    # path('centers/<int:pk>/', TrainingCenterRetrieveUpdateDeleteView.as_view(), name='detail'),
+    # mixins bilan
+    # path('', TrainingCenterListCreateView.as_view(), name='list-create'),
+    # path('centers/<int:pk>/', TrainingCenterRetrieveUpdateDeleteView.as_view(), name='detail'),
     path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
     path('redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
     path('swagger.json', schema_view.without_ui(cache_timeout=0), name='schema-json'),
